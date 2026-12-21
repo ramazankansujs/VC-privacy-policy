@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hesap ve Veri Silme — Veresiye &amp; Ciro</title>
+  <meta name="description" content="Veresiye &amp; Ciro hesabınızı ve tüm bulut verilerinizi kalıcı olarak silme portalı." />
+  <style>
+    :root {
+      --info: #5AC8FA;
+      --error: #FF3B30;
+      --accent: #0071E3;
+      --border: #D2D2D7;
+      --primary: #000000;
+      --success: #34C759;
+      --surface: #F5F5F7;
+      --warning: #FF9F0A;
+      --secondary: #86868B;
+      --text-muted: #86868B;
+      --background: #FFFFFF;
+      --text-primary: #1D1D1F;
+      --text-secondary: #6E6E73;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--background);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    .topnav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .topnav a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid rgba(210, 210, 215, 0.6);
+    }
+    .topnav a:hover { color: var(--text-primary); border-color: var(--border); }
+    .header {
+      margin-bottom: 24px;
+    }
+    .brand-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid rgba(210, 210, 215, 0.75);
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+    .card.white {
+      background: var(--background);
+      border-color: var(--border);
+    }
+    .card.danger-border {
+      background: var(--background);
+      border: 1.5px solid rgba(255, 59, 48, 0.38);
+    }
+    .card.success-card {
+      background: rgba(52, 199, 89, 0.08);
+      border: 1.5px solid rgba(52, 199, 89, 0.45);
+    }
+    .section-title {
+      margin: 0 0 12px;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+    .list {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+    .list li { margin-bottom: 6px; }
+    .list strong { color: var(--text-primary); }
+    .alert {
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      margin-bottom: 16px;
+      display: none;
+    }
+    .alert.show { display: block; }
+    .alert.error {
+      background: rgba(255, 59, 48, 0.09);
+      border: 1px solid rgba(255, 59, 48, 0.3);
+      color: #B42318;
+    }
+    .alert.warning {
+      background: rgba(255, 159, 10, 0.12);
+      border: 1px solid rgba(255, 159, 10, 0.35);
+      color: #8A5200;
+    }
+    .alert.info {
+      background: rgba(90, 200, 250, 0.16);
+      border: 1px solid rgba(0, 113, 227, 0.25);
+      color: #004E7C;
+    }
+    .btn {
+      width: 100%;
+      min-height: 50px;
+      border-radius: 14px;
+      border: none;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 18px;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+    .btn:active:not(:disabled) { transform: scale(0.99); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+    .btn-accent {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    .btn-danger {
+      background: var(--error);
+      color: #FFFFFF;
+    }
+    .btn-outline {
+      background: var(--background);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+    .g-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .profile-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      background: rgba(0, 113, 227, 0.12);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .profile-meta {
+      min-width: 0;
+      flex: 1;
+    }
+    .profile-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .profile-email {
+      font-size: 13px;
+      color: var(--text-secondary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .profile-uid {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      word-break: break-all;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    @media (max-width: 560px) {
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid rgba(210, 210, 215, 0.6);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat-num {
+      font-size: 22px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+    .confirm-step {
+      display: none;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 59, 48, 0.25);
+    }
+    .confirm-step.show { display: block; }
+    .input-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+    .text-input {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 14px;
+      font-size: 15px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-primary);
+      outline: none;
+      margin-bottom: 12px;
+    }
+    .text-input:focus {
+      border-color: var(--error);
+      background: var(--background);
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+      cursor: pointer;
+    }
+    .checkbox-row input {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--error);
+      flex-shrink: 0;
+    }
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 480px) {
+      .btn-row { grid-template-columns: 1fr; }
+    }
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #FFFFFF;
+      border-radius: 999px;
+      animation: spin 0.7s linear infinite;
+      display: inline-block;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .fallback {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+    .fallback a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .fallback a:hover { text-decoration: underline; }
+    .hidden { display: none !important; }
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .badge-ok {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(52, 199, 89, 0.16);
+      color: #1F7A36;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="topnav" aria-label="Sayfa bağlantıları">
+      <a href="./index.html">&larr; Merkez Sayfası</a>
+      <a href="./privacy-policy.html">Gizlilik Politikası</a>
+    </nav>
+
+    <header class="header">
+      <div class="brand-row">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+            <polyline points="17 6 23 6 23 12"></polyline>
+          </svg>
+        </div>
+        <div class="brand-title">Veresiye &amp; Ciro</div>
+      </div>
+      <h1>Hesap ve Veri Silme Portalı</h1>
+      <p class="subtitle">
+        Google hesabınızla giriş yaparak Veresiye &amp; Ciro bulut verilerinizi inceleyebilir ve
+        hesabınızla birlikte kalıcı olarak silebilirsiniz.
+      </p>
+    </header>
+
+    <div id="alertBox" class="alert" role="alert" aria-live="polite"></div>
+
+    <!-- Signed Out View -->
+    <section id="signedOutView">
+      <div class="card">
+        <h2 class="section-title">Silme İşlemi Neleri Kapsar?</h2>
+        <ul class="list">
+          <li><strong>Profil ve İşletme Ayarları:</strong> İşletme adı, görünen ad, e-posta ve para birimi tercihleriniz.</li>
+          <li><strong>Müşteri Kayıtları:</strong> Eklediğiniz tüm müşteri adları, telefon numaraları ve notlar.</li>
+          <li><strong>Cari Hareketler:</strong> Tüm borç, tahsilat ve vade tarihi kayıtları.</li>
+          <li><strong>Ciro Kayıtları:</strong> Tüm günlük ve aylık gelir girişleriniz.</li>
+          <li><strong>Kimlik Hesabı:</strong> Veresiye &amp; Ciro Firebase Authentication kullanıcı kaydınız.</li>
+        </ul>
+      </div>
+
+      <div class="card white">
+        <h2 class="section-title">Devam Etmek İçin Google ile Giriş Yapın</h2>
+        <p style="font-size:14px; color:var(--text-secondary); margin:0 0 18px;">
+          Yalnızca kendi hesabınıza ait verileri görebilmeniz ve silebilmeniz için güvenli Google doğrulaması kullanılır.
+          Giriş yapmak verilerinizi silmez; bir sonraki ekranda çift onay vererek işlemi başlatabilirsiniz.
+        </p>
+        <button id="googleSignInBtn" class="btn btn-primary" type="button">
+          <span class="g-badge" aria-hidden="true">G</span>
+          <span id="signInBtnText">Google ile Giriş Yap</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Signed In Account & Delete View -->
+    <section id="signedInView" class="hidden">
+      <div class="card white">
+        <div class="profile-row">
+          <div id="userAvatar" class="avatar" aria-hidden="true">U</div>
+          <div class="profile-meta">
+            <div id="userName" class="profile-name">Google Hesabı</div>
+            <div id="userEmail" class="profile-email"></div>
+            <div id="userUid" class="profile-uid"></div>
+          </div>
+        </div>
+
+        <div style="font-size:13px; font-weight:600; color:var(--text-secondary);">Bulutta Kayıtlı Verileriniz</div>
+        <div class="stats-grid">
+          <div class="stat">
+            <div id="statCustomers" class="stat-num">-</div>
+            <div class="stat-label">Müşteri</div>
+          </div>
+          <div class="stat">
+            <div id="statLedger" class="stat-num">-</div>
+            <div class="stat-label">Cari Hareket</div>
+          </div>
+          <div class="stat">
+            <div id="statRevenue" class="stat-num">-</div>
+            <div class="stat-label">Ciro Kaydı</div>
+          </div>
+          <div class="stat">
+            <div id="statSettings" class="stat-num">-</div>
+            <div class="stat-label">Ayar Belgesi</div>
+          </div>
+        </div>
+
+        <div style="margin-top:16px;">
+          <button id="signOutBtn" class="btn btn-outline" type="button">Oturumu Kapat</button>
+        </div>
+      </div>
+
+      <div class="card danger-border">
+        <h2 class="section-title" style="color:var(--error);">Tehlikeli İşlem: Kalıcı Hesap Silme</h2>
+        <p style="font-size:14px; color:var(--text-secondary); margin:0 0 16px;">
+          Bu işlem <strong>geri alınamaz</strong>. Onay verdiğinizde yukarıdaki tüm kayıtlar ve
+          Veresiye &amp; Ciro hesabınız sunucularımızdan derhal ve kalıcı olarak silinir.
+          Saklamak istediğiniz kayıtlar varsa önce mobil uygulamadan PDF veya CSV raporu almanızı öneririz.
+        </p>
+
+        <!-- Step 1 trigger -->
+        <button id="startDeleteBtn" class="btn btn-danger" type="button">
+          Hesabımı Kalıcı Olarak Sil
+        </button>
+
+        <!-- Step 2 double confirmation -->
+        <div id="confirmStep" class="confirm-step">
+          <p style="font-size:14px; font-weight:600; color:var(--error); margin:0 0 12px;">
+            Son Onay (2/2): Silme işlemini tamamlamak için aşağıdaki iki doğrulamayı tamamlayın.
+          </p>
+          <label class="input-label" for="confirmWordInput">
+            Onaylamak için büyük harfle <strong>SİL</strong> yazın:
+          </label>
+          <input
+            id="confirmWordInput"
+            class="text-input"
+            type="text"
+            placeholder="SİL"
+            autocomplete="off"
+            autocapitalize="characters"
+            spellcheck="false"
+          />
+
+          <label class="checkbox-row">
+            <input id="confirmCheckbox" type="checkbox" />
+            <span>
+              Tüm müşterilerimin, cari hareketlerimin, ciro kayıtlarımın, işletme ayarlarımın
+              ve Veresiye &amp; Ciro hesabımın <strong>geri dönüşsüz olarak silineceğini</strong> anlıyorum.
+            </span>
+          </label>
+
+          <div class="btn-row">
+            <button id="cancelDeleteBtn" class="btn btn-outline" type="button">Vazgeç</button>
+            <button id="finalDeleteBtn" class="btn btn-danger" type="button" disabled>
+              <span id="finalDeleteText">Kalıcı Olarak Sil</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Deleted Success View -->
+    <section id="deletedView" class="hidden">
+      <div class="card success-card">
+        <div class="badge-ok">İşlem Tamamlandı</div>
+        <h2 class="section-title">Hesabınız ve Tüm Verileriniz Kalıcı Olarak Silindi</h2>
+        <p style="font-size:14px; color:var(--text-primary); margin:0 0 16px;">
+          Veresiye &amp; Ciro bulut veritabanındaki profil ayarlarınız, müşterileriniz, cari hareketleriniz,
+          ciro kayıtlarınız ve kimlik hesabınız tamamen kaldırıldı. Oturumunuz güvenli şekilde kapatıldı.
+        </p>
+        <p style="font-size:13px; color:var(--text-secondary); margin:0 0 20px;">
+          İleride uygulamayı tekrar kullanmak isterseniz Google hesabınızla yeni ve boş bir hesap açabilirsiniz.
+        </p>
+        <a class="btn btn-accent" href="./index.html">Merkez Sayfasına Dön</a>
+      </div>
+    </section>
+
+    <!-- Manual Fallback -->
+    <section class="card white fallback">
+      <h2 class="section-title">Giriş Yapamıyor musunuz?</h2>
+      <p style="margin:0 0 8px;">
+        Açılır pencere engellendiyse veya Google hesabınıza bu cihazdan erişemiyorsanız, kayıtlı e-posta adresinizden
+        aşağıdaki adrese <strong>“Veresiye &amp; Ciro Hesap Silme Talebi”</strong> konulu e-posta gönderebilirsiniz.
+        Talebiniz en geç <strong>30 gün</strong> içinde işleme alınır.
+      </p>
+      <a href="mailto:officialwseiira@gmail.com?subject=Veresiye%20%26%20Ciro%20Hesap%20Silme%20Talebi">
+        officialwseiira@gmail.com &rarr;
+      </a>
+    </section>
+
+    <footer>
+      &copy; 2026 Veresiye &amp; Ciro &bull; Paket: com.wSeiira.veresiyeciro
+    </footer>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      reauthenticateWithPopup,
+      onAuthStateChanged,
+      signOut,
+      deleteUser
+    } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      getDocs,
+      getDoc,
+      writeBatch
+    } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
+
+    // Firebase Web Yapilandirmasi (gen-lang-client-0073489318)
+    // Not: GitHub Pages alan adinizi Firebase Console > Authentication > Settings > Authorized domains
+    // bolumune eklediginizden emin olun.
+    const firebaseConfig = {
+      apiKey: "AIzaSyBcA5onV2j9cyW0OedVbFgoPRD3eS3Bvu0",
+      authDomain: "gen-lang-client-0073489318.firebaseapp.com",
+      projectId: "gen-lang-client-0073489318",
+      storageBucket: "gen-lang-client-0073489318.firebasestorage.app",
+      messagingSenderId: "1052181767308"
+    };
+
+    const FIRESTORE_DATABASE_ID = "ai-studio-android-veresiye-545f8cf9-3f23-44a1-8bb9-f232c0c48a8e";
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app, FIRESTORE_DATABASE_ID);
+    const googleProvider = new GoogleAuthProvider();
+    googleProvider.setCustomParameters({ prompt: "select_account" });
+
+    // DOM Referanslari
+    const alertBox = document.getElementById("alertBox");
+    const signedOutView = document.getElementById("signedOutView");
+    const signedInView = document.getElementById("signedInView");
+    const deletedView = document.getElementById("deletedView");
+
+    const googleSignInBtn = document.getElementById("googleSignInBtn");
+    const signInBtnText = document.getElementById("signInBtnText");
+    const signOutBtn = document.getElementById("signOutBtn");
+
+    const userAvatar = document.getElementById("userAvatar");
+    const userName = document.getElementById("userName");
+    const userEmail = document.getElementById("userEmail");
+    const userUid = document.getElementById("userUid");
+
+    const statCustomers = document.getElementById("statCustomers");
+    const statLedger = document.getElementById("statLedger");
+    const statRevenue = document.getElementById("statRevenue");
+    const statSettings = document.getElementById("statSettings");
+
+    const startDeleteBtn = document.getElementById("startDeleteBtn");
+    const confirmStep = document.getElementById("confirmStep");
+    const confirmWordInput = document.getElementById("confirmWordInput");
+    const confirmCheckbox = document.getElementById("confirmCheckbox");
+    const cancelDeleteBtn = document.getElementById("cancelDeleteBtn");
+    const finalDeleteBtn = document.getElementById("finalDeleteBtn");
+    const finalDeleteText = document.getElementById("finalDeleteText");
+
+    let isBusy = false;
+    let deletionCompleted = false;
+
+    function showAlert(message, type = "error") {
+      alertBox.textContent = message;
+      alertBox.className = `alert show ${type}`;
+    }
+
+    function clearAlert() {
+      alertBox.textContent = "";
+      alertBox.className = "alert";
+    }
+
+    function isConfirmWordValid(value) {
+      const normalized = (value || "").trim().toLocaleUpperCase("tr-TR");
+      return normalized === "SİL" || normalized === "SIL";
+    }
+
+    function updateDeleteButtonState() {
+      finalDeleteBtn.disabled = isBusy || !(isConfirmWordValid(confirmWordInput.value) && confirmCheckbox.checked);
+    }
+
+    function resetConfirmStep() {
+      confirmStep.classList.remove("show");
+      startDeleteBtn.classList.remove("hidden");
+      confirmWordInput.value = "";
+      confirmCheckbox.checked = false;
+      updateDeleteButtonState();
+    }
+
+    function mapAuthError(err) {
+      const code = err?.code || "";
+      switch (code) {
+        case "auth/popup-closed-by-user":
+        case "auth/cancelled-popup-request":
+          return "Google giriş penceresi kapatıldı. Lütfen tekrar deneyin.";
+        case "auth/popup-blocked":
+          return "Tarayıcı açılır pencereyi engelledi. Açılır pencerelere izin verip tekrar deneyin.";
+        case "auth/unauthorized-domain":
+          return "Bu web alan adı henüz Firebase Authentication 'Authorized domains' listesine eklenmemiş. Aşağıdaki e-posta bağlantısından da silme talebi iletebilirsiniz.";
+        case "auth/user-mismatch":
+          return "Doğrulama için seçtiğiniz Google hesabı şu an oturum açılan hesapla eşleşmiyor.";
+        case "auth/network-request-failed":
+          return "Ağ bağlantısı hatası. İnternet bağlantınızı kontrol edip tekrar deneyin.";
+        case "auth/requires-recent-login":
+          return "Güvenlik nedeniyle Google ile yeniden doğrulama gerekiyor. Lütfen tekrar deneyin.";
+        default:
+          return err?.message || "Beklenmeyen bir hata oluştu. Lütfen tekrar deneyin.";
+      }
+    }
+
+    async function loadUserStats(uid) {
+      statCustomers.textContent = "...";
+      statLedger.textContent = "...";
+      statRevenue.textContent = "...";
+      statSettings.textContent = "...";
+      try {
+        const [customersSnap, ledgerSnap, revenueSnap, settingsSnap] = await Promise.all([
+          getDocs(collection(db, "users", uid, "customers")),
+          getDocs(collection(db, "users", uid, "ledger_entries")),
+          getDocs(collection(db, "users", uid, "revenue_entries")),
+          getDoc(doc(db, "users", uid, "profile", "settings"))
+        ]);
+        statCustomers.textContent = String(customersSnap.size);
+        statLedger.textContent = String(ledgerSnap.size);
+        statRevenue.textContent = String(revenueSnap.size);
+        statSettings.textContent = settingsSnap.exists() ? "1" : "0";
+      } catch (err) {
+        statCustomers.textContent = "-";
+        statLedger.textContent = "-";
+        statRevenue.textContent = "-";
+        statSettings.textContent = "-";
+        showAlert("Kayıt sayıları okunurken bir sorun oluştu: " + (err?.message || "Yetki veya bağlantı hatası"), "warning");
+      }
+    }
+
+    async function deleteCollectionInBatches(colPath) {
+      const snap = await getDocs(collection(db, ...colPath));
+      if (snap.empty) return;
+      const docs = snap.docs;
+      const chunkSize = 450;
+      for (let i = 0; i < docs.length; i += chunkSize) {
+        const chunk = docs.slice(i, i + chunkSize);
+        const batch = writeBatch(db);
+        chunk.forEach((docSnap) => batch.delete(docSnap.ref));
+        await batch.commit();
+      }
+    }
+
+    async function deleteAllFirestoreData(uid) {
+      // Once alt koleksiyonlar (ledger -> customers -> revenue -> profile/settings)
+      await deleteCollectionInBatches(["users", uid, "ledger_entries"]);
+      await deleteCollectionInBatches(["users", uid, "customers"]);
+      await deleteCollectionInBatches(["users", uid, "revenue_entries"]);
+      const settingsRef = doc(db, "users", uid, "profile", "settings");
+      const settingsSnap = await getDoc(settingsRef);
+      if (settingsSnap.exists()) {
+        const batch = writeBatch(db);
+        batch.delete(settingsRef);
+        await batch.commit();
+      }
+    }
+
+    function needsReauthentication(user) {
+      const lastSignIn = user?.metadata?.lastSignInTime;
+      if (!lastSignIn) return true;
+      const ageMs = Date.now() - new Date(lastSignIn).getTime();
+      return Number.isNaN(ageMs) || ageMs > 4 * 60 * 1000;
+    }
+
+    async function ensureRecentGoogleLogin(user) {
+      const expectedUid = user.uid;
+      const result = await reauthenticateWithPopup(user, googleProvider);
+      if (result.user.uid !== expectedUid) {
+        throw { code: "auth/user-mismatch" };
+      }
+      return result.user;
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      if (deletionCompleted) return;
+      if (user) {
+        clearAlert();
+        signedOutView.classList.add("hidden");
+        deletedView.classList.add("hidden");
+        signedInView.classList.remove("hidden");
+
+        const display = (user.displayName || "").trim() || "Google Hesabı";
+        const email = user.email || "";
+        userName.textContent = display;
+        userEmail.textContent = email;
+        userUid.textContent = "UID: " + user.uid;
+        userAvatar.textContent = (display[0] || email[0] || "U").toLocaleUpperCase("tr-TR");
+        resetConfirmStep();
+        loadUserStats(user.uid);
+      } else {
+        signedInView.classList.add("hidden");
+        deletedView.classList.add("hidden");
+        signedOutView.classList.remove("hidden");
+        resetConfirmStep();
+      }
+    });
+
+    googleSignInBtn.addEventListener("click", async () => {
+      if (isBusy) return;
+      clearAlert();
+      isBusy = true;
+      googleSignInBtn.disabled = true;
+      signInBtnText.textContent = "Giriş yapılıyor...";
+      try {
+        await signInWithPopup(auth, googleProvider);
+      } catch (err) {
+        showAlert(mapAuthError(err), "error");
+      } finally {
+        isBusy = false;
+        googleSignInBtn.disabled = false;
+        signInBtnText.textContent = "Google ile Giriş Yap";
+      }
+    });
+
+    signOutBtn.addEventListener("click", async () => {
+      if (isBusy) return;
+      clearAlert();
+      try {
+        await signOut(auth);
+      } catch (err) {
+        showAlert(mapAuthError(err), "error");
+      }
+    });
+
+    startDeleteBtn.addEventListener("click", () => {
+      clearAlert();
+      startDeleteBtn.classList.add("hidden");
+      confirmStep.classList.add("show");
+      confirmWordInput.focus();
+      updateDeleteButtonState();
+    });
+
+    cancelDeleteBtn.addEventListener("click", () => {
+      if (isBusy) return;
+      resetConfirmStep();
+    });
+
+    confirmWordInput.addEventListener("input", updateDeleteButtonState);
+    confirmCheckbox.addEventListener("change", updateDeleteButtonState);
+
+    finalDeleteBtn.addEventListener("click", async () => {
+      const user = auth.currentUser;
+      if (!user || isBusy) return;
+      if (!(isConfirmWordValid(confirmWordInput.value) && confirmCheckbox.checked)) return;
+
+      clearAlert();
+      isBusy = true;
+      cancelDeleteBtn.disabled = true;
+      signOutBtn.disabled = true;
+      confirmWordInput.disabled = true;
+      confirmCheckbox.disabled = true;
+      updateDeleteButtonState();
+      finalDeleteText.innerHTML = '<span class="spinner" aria-hidden="true"></span> Siliniyor...';
+
+      try {
+        let activeUser = user;
+
+        // 1) Veri silmeden once oturum eskiyse guvenli sekilde yeniden dogrula (yetim/bos hesap olmasin)
+        if (needsReauthentication(activeUser)) {
+          showAlert("Güvenlik için Google hesabınızı yeniden doğrulayın...", "info");
+          activeUser = await ensureRecentGoogleLogin(activeUser);
+          clearAlert();
+        }
+
+        // 2) Tum Firestore koleksiyonlarini 450'serli paketler halinde sil
+        await deleteAllFirestoreData(activeUser.uid);
+
+        // 3) Firebase Auth hesabini kalici olarak sil
+        try {
+          await deleteUser(activeUser);
+        } catch (delErr) {
+          if (delErr?.code === "auth/requires-recent-login") {
+            activeUser = await ensureRecentGoogleLogin(activeUser);
+            await deleteUser(activeUser);
+          } else {
+            throw delErr;
+          }
+        }
+
+        deletionCompleted = true;
+        clearAlert();
+        signedInView.classList.add("hidden");
+        signedOutView.classList.add("hidden");
+        deletedView.classList.remove("hidden");
+      } catch (err) {
+        showAlert(mapAuthError(err), "error");
+        // Kismi durum varsa sayilari yenile
+        if (auth.currentUser) {
+          loadUserStats(auth.currentUser.uid);
+        }
+      } finally {
+        isBusy = false;
+        cancelDeleteBtn.disabled = false;
+        signOutBtn.disabled = false;
+        confirmWordInput.disabled = false;
+        confirmCheckbox.disabled = false;
+        finalDeleteText.textContent = "Kalıcı Olarak Sil";
+        updateDeleteButtonState();
+      }
+    });
+  </script>
+</body>
+</html>
