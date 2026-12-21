@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gizlilik Politikası — Veresiye &amp; Ciro</title>
+  <style>
+    :root {
+      --background: #FFFFFF;
+      --surface: #F5F5F7;
+      --border: #D2D2D7;
+      --primary: #000000;
+      --accent: #0071E3;
+      --text-primary: #1D1D1F;
+      --text-secondary: #6E6E73;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--background);
+      color: var(--text-primary);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    header {
+      background: var(--primary);
+      color: #FFFFFF;
+      padding: 28px 28px;
+      border-radius: 20px;
+      margin-bottom: 28px;
+    }
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    header p {
+      margin: 0;
+      color: var(--border);
+      font-size: 14px;
+    }
+    .meta {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 28px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+    .meta strong { color: var(--text-primary); }
+    section {
+      margin-bottom: 26px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #E5E5EA;
+    }
+    section:last-of-type { border-bottom: none; }
+    h2 {
+      font-size: 19px;
+      margin: 0 0 10px;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+    p, li {
+      font-size: 15px;
+      color: var(--text-primary);
+      margin: 0 0 10px;
+    }
+    ul {
+      padding-left: 20px;
+      margin: 0 0 10px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .highlight {
+      background: var(--surface);
+      border-left: 4px solid var(--accent);
+      padding: 14px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-top: 12px;
+    }
+    footer {
+      margin-top: 36px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Gizlilik Politikası</h1>
+      <p>Veresiye &amp; Ciro Android Uygulaması</p>
+    </header>
+
+    <div class="meta">
+      <div><strong>Uygulama Adı:</strong> Veresiye &amp; Ciro</div>
+      <div><strong>Paket Adı:</strong> com.aistudio.veresiyeciro.kqzmtb</div>
+      <div><strong>Son Güncelleme:</strong> 21 Aralık 2026</div>
+      <div><strong>İletişim E-posta:</strong> <a href="mailto:officialwseiira@gmail.com">officialwseiira@gmail.com</a></div>
+    </div>
+
+    <section>
+      <h2>1. Genel Bakış</h2>
+      <p>
+        <strong>Veresiye &amp; Ciro</strong> (“Uygulama”), kullanıcıların günlük/aylık ciro kayıtlarını,
+        müşteri borç-alacak (veresiye) hesaplarını, vade tarihlerini ve döviz kurlarını takip edebilmesi için
+        geliştirilmiş bir kayıt tutma ve finansal takip aracıdır. Kullanıcılarımızın gizliliğine ve kişisel
+        verilerinin korunmasına büyük önem veriyoruz.
+      </p>
+      <p>
+        Bu Gizlilik Politikası; Uygulama kullanılırken hangi verilerin işlendiğini, nasıl saklandığını,
+        korunduğunu ve kullanıcı haklarını açıklamaktadır.
+      </p>
+    </section>
+
+    <section>
+      <h2>2. Toplanan ve İşlenen Veriler</h2>
+      <ul>
+        <li>
+          <strong>Hesap ve Kimlik Bilgileri (Google ile Giriş):</strong>
+          Oturum açma işlemi Firebase Authentication ve Google Girişi (Credential Manager) üzerinden yapılır.
+          Bu kapsamda Google hesabınıza ait görünen ad, e-posta adresi ve benzersiz kullanıcı kimliği (UID) işlenir.
+        </li>
+        <li>
+          <strong>Kullanıcı Tarafından Girilen İşletme ve Cari Veriler:</strong>
+          İsteğe bağlı işletme adı, varsayılan para birimi (TRY, USD, EUR), eklediğiniz müşteri adları,
+          isteğe bağlı müşteri telefon numaraları ve notları, borç/tahsilat tutarları, işlem/vade tarihleri,
+          ödeme yöntemleri ve günlük ciro kayıtları.
+        </li>
+        <li>
+          <strong>Yerel Uygulama Tercihi:</strong>
+          İlk açılış tanıtım ekranının görülüp görülmediğini hatırlamak için yalnızca cihaz içinde basit bir tercih
+          bilgisi (<code>has_seen_onboarding</code>) saklanır.
+        </li>
+      </ul>
+      <div class="highlight">
+        Uygulama; konum, rehber, SMS, arama kaydı, kamera, mikrofon veya depolama (galeri/dosya) izinleri
+        <strong>talep etmez</strong>. Reklam SDK’sı veya kullanıcı takibi yapan reklam tanımlayıcıları içermez.
+      </div>
+    </section>
+
+    <section>
+      <h2>3. Verilerin Kullanım Amaçları</h2>
+      <ul>
+        <li>Hesabınızı doğrulamak ve verilerinizi cihazlar arası güvenle senkronize etmek,</li>
+        <li>Ciro grafiklerini, müşteri bakiyelerini ve vade/gecikme uyarılarını hesaplamak,</li>
+        <li>Kendi isteğinizle oluşturduğunuz PDF ve CSV rapor/ekstre dosyalarını cihazınızın paylaşım ekranı üzerinden paylaşmanızı sağlamak,</li>
+        <li>Uygulamanın güvenliğini ve kararlılığını korumak.</li>
+      </ul>
+      <p>Kişisel verileriniz üçüncü taraflara satılmaz, kiralanmaz veya reklam amacıyla paylaşılmaz.</p>
+    </section>
+
+    <section>
+      <h2>4. Üçüncü Taraf Hizmetler ve Dış Bağlantılar</h2>
+      <ul>
+        <li>
+          <strong>Google Firebase (Authentication &amp; Cloud Firestore):</strong>
+          Kimlik doğrulama ve kullanıcı verilerinin bulutta yedeklenmesi için kullanılır. Her kullanıcının verisi
+          kendisine özel izole alanda saklanır ve güvenlik kurallarıyla korunur.
+          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Gizlilik Politikası</a>
+        </li>
+        <li>
+          <strong>Frankfurter API (Avrupa Merkez Bankası Referans Kurları):</strong>
+          “Döviz” sekmesindeki güncel ve geçmiş USD/TRY ile EUR/TRY kurlarını görüntülemek amacıyla yalnızca
+          salt okunur kur sorguları yapılır. Bu isteklere herhangi bir kişisel veya cari veri eklenmez.
+        </li>
+        <li>
+          <strong>Rapor Paylaşımı ve Telefon Arama Yönlendirmesi:</strong>
+          PDF/CSV dosyaları yalnızca cihazın geçici önbellek klasöründe oluşturulur ve Android’in standart
+          <code>FileProvider</code> paylaşım penceresi ile sadece sizin seçtiğiniz uygulamaya aktarılır.
+          Müşteri numarasını arama butonuna bastığınızda doğrudan cihazınızın standart arama ekranı açılır;
+          Uygulama arka planda arama yapmaz veya arama geçmişinizi okumaz.
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>5. Uygulama İzinleri</h2>
+      <ul>
+        <li><strong>INTERNET:</strong> Google Girişi, bulut senkronizasyonu ve güncel döviz kurlarını almak için kullanılır.</li>
+      </ul>
+      <p>Uygulama başka herhangi bir tehlikeli veya hassas Android izni kullanmaz.</p>
+    </section>
+
+    <section>
+      <h2>6. Veri Güvenliği ve Saklama Süresi</h2>
+      <p>
+        Tüm ağ iletişimleri HTTPS/TLS ile şifrelenir. Bulut verileriniz Firestore güvenlik kuralları ile korunur
+        ve yalnızca kendi Google hesabınızla oturum açtığınızda erişilebilir. Verileriniz, siz silene veya hesap
+        silme talebinde bulunana kadar bulut hesabınızda saklanır.
+      </p>
+    </section>
+
+    <section>
+      <h2>7. Veri Silme ve Kullanıcı Hakları (KVKK / GDPR)</h2>
+      <p>
+        6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) ve yürürlükteki veri koruma mevzuatı kapsamında;
+        verilerinize erişme, düzeltme, dışa aktarma (PDF/CSV) ve silme hakkına sahipsiniz.
+      </p>
+      <ul>
+        <li><strong>Uygulama İçinden Silme:</strong> Müşterileri, borç/tahsilat hareketlerini ve ciro kayıtlarını doğrudan Uygulama içinden silebilirsiniz.</li>
+        <li>
+          <strong>Hesap ve Tüm Verilerin Kalıcı Silinmesi:</strong>
+          Hesabınızın ve ilişkili tüm bulut kayıtlarınızın tamamen silinmesini talep etmek için kayıtlı Google e-posta
+          adresinizden <a href="mailto:officialwseiira@gmail.com">officialwseiira@gmail.com</a> adresine
+          <strong>“Veresiye &amp; Ciro Hesap Silme Talebi”</strong> konulu bir e-posta gönderebilirsiniz.
+          Talebiniz en geç 30 gün içinde işleme alınır.
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>8. Çocukların Gizliliği</h2>
+      <p>
+        Veresiye &amp; Ciro bir işletme/ticari kayıt takip aracıdır ve 13 yaşın altındaki çocuklara yönelik değildir.
+        Bilerek çocuklardan kişisel veri toplamayız.
+      </p>
+    </section>
+
+    <section>
+      <h2>9. Politikadaki Değişiklikler</h2>
+      <p>
+        Bu Gizlilik Politikası zaman zaman güncellenebilir. Güncel sürüm her zaman bu sayfada “Son Güncelleme”
+        tarihi yenilenerek yayımlanır.
+      </p>
+    </section>
+
+    <section>
+      <h2>10. İletişim</h2>
+      <p>
+        Gizlilik politikası veya kişisel verilerinizle ilgili her türlü soru ve talep için bize ulaşabilirsiniz:<br />
+        <strong>E-posta:</strong> <a href="mailto:officialwseiira@gmail.com">officialwseiira@gmail.com</a>
+      </p>
+    </section>
+
+    <footer>
+      &copy; 2026 Veresiye &amp; Ciro. Tüm hakları saklıdır.
+    </footer>
+  </div>
+</body>
+</html>
